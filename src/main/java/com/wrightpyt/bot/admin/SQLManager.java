@@ -5,6 +5,9 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Message;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 
@@ -13,7 +16,17 @@ public class SQLManager {
     public static Connection connection;
 
     public static void openConnection() throws SQLException {
-        connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/wrightbot?autoReconnect=true", "root", "databasE78!");
+        String password;
+        try (BufferedReader keyReader = new BufferedReader(new FileReader("/opt/wb/sql-password.txt"))) {
+            password = keyReader.readLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("COULD NOT FIND SQL PASSWORD FILE! EXITING!");
+            System.exit(0);
+            return;
+        }
+
+        connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/wrightbot?autoReconnect=true", "root", password);
     }
 
     public static void start() throws SQLException {

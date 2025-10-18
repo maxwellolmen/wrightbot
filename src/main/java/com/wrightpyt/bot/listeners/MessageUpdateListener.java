@@ -16,8 +16,14 @@ public class MessageUpdateListener extends ListenerAdapter {
             return;
         }
 
+        String botName = WrightBot.jda.getSelfUser().getName() + "#" + WrightBot.jda.getSelfUser().getDiscriminator();
         String message = SQLManager.getMessage(event.getMessageId());
         String author = SQLManager.getAuthor(event.getMessageId());
+
+        if (author.equals(botName)) {
+            return;
+        }
+
         WrightBot.sendEmbed(WrightBot.getTextChannelByName(event.getGuild(), "message-updates"), Color.decode("#FCE300"), "A message by @" + author + " has been deleted.",
                 "Message: " + message, null);
     }
@@ -29,8 +35,13 @@ public class MessageUpdateListener extends ListenerAdapter {
         }
 
         // Message message = MessageUpdateListener.messageMap.get(event.getMessageId());
+        String botName = WrightBot.jda.getSelfUser().getName() + "#" + WrightBot.jda.getSelfUser().getDiscriminator();
         String message = SQLManager.getMessage(event.getMessageId());
         String author = SQLManager.getAuthor(event.getMessageId());
+
+        if (author.equals(botName)) {
+            return;
+        }
 
         WrightBot.sendEmbed(WrightBot.getTextChannelByName(event.getGuild(), "message-updates"), Color.decode("#FCE300"), "A message by @" + author + " has been edited.",
                 "Original Message: " + message + "\n" + "Edited Message: " + event.getMessage().getContentDisplay(), null);

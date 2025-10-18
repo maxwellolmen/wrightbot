@@ -44,14 +44,15 @@ public class WrightBot {
         jda = null;
 
         String key;
-        try (BufferedReader keyReader = new BufferedReader(new FileReader("/home/maxwell/wrightbot-critical/key.txt"))) {
+        try (BufferedReader keyReader = new BufferedReader(new FileReader("/opt/wb/key.txt"))) {
             key = keyReader.readLine();
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println("COULD NOT FIND KEY FILE! EXITING!");
             System.exit(0);
             return;
         }
-        
+
         JDABuilder jb = JDABuilder.createDefault(key).enableIntents(GatewayIntent.GUILD_MEMBERS, GatewayIntent.MESSAGE_CONTENT);//.setChunkingFilter(ChunkingFilter.ALL).setMemberCachePolicy(MemberCachePolicy.ALL).enableIntents(GatewayIntent.GUILD_MEMBERS);
         jb.addEventListeners(new CommandListener(), new MessageUpdateListener(), new PrivateMessageListener(), new UserUpdateListener());
         jda = jb.build();
